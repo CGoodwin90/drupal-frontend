@@ -1,0 +1,16 @@
+# Dependencies — reinstalled during Docker build via npm ci
+node_modules/
+
+# Next.js build output — rebuilt during Docker build via npm run build
+.next/
+
+# Local env file — never commit secrets
+.env.local
+
+# Git metadata
+.git/
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*.swo

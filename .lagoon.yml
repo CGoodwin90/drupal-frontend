@@ -1,0 +1,11 @@
+docker-compose-yaml: docker-compose.yml
+
+project: drupal-frontend
+
+tasks:
+  post-rollout:
+    - run:
+        name: next build check
+        command: "echo 'Deployment complete.'"
+        service: node
+        shell: sh

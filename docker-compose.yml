@@ -1,0 +1,24 @@
+x-environment:
+  &default-environment
+    LAGOON_ROUTE: &default-url http://${COMPOSE_PROJECT_NAME:-drupal-frontend}.docker.amazee.io
+    DRUPAL_BASE_URL: http://drupal-base.docker.amazee.io
+
+services:
+
+  node:
+    build:
+      context: .
+      dockerfile: lagoon/node.dockerfile
+    labels:
+      lagoon.type: node
+    ports:
+      - "3000"
+    environment:
+      << : *default-environment
+    networks:
+      - amazeeio-network
+      - default
+
+networks:
+  amazeeio-network:
+    external: true
